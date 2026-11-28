@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 一条抽选记录。字段刻意保持平铺：直接打开 JSON 能读懂，导出 CSV 也能一列对一列。

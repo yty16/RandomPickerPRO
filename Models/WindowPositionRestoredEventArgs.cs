@@ -1,6 +1,6 @@
 using System;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 悬浮窗位置被还原时广播出去的上下文，自动化「当位置还原时」触发器据此判断来源。

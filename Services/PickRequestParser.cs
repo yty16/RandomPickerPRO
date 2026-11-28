@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
 /// 把 URL 的路径 + 查询串翻译成 <see cref="PickRequest"/>。
 /// </summary>
 /// <remarks>
-/// 两套入口（<c>classisland://plugins/randompicker/...</c> 和本地 HTTP）共用这一个解析器，
+/// 两套入口（<c>classisland://plugins/randompickerpro/...</c> 和本地 HTTP）共用这一个解析器，
 /// 保证「同一个 URL 参数，走哪条路结果一样」。
 /// <para/>
 /// 路径末段决定抽选方式：<c>photo</c> 拍照、<c>photomulti</c> 一次拍照抽多人、

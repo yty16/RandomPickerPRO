@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using ClassIsland.Shared.Enums;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 一份名单的档案信息：界面显示名 + 插件配置目录里的实际文件名。
@@ -169,7 +169,7 @@ public class PickerSettings
     /// </summary>
     public bool EnableExternalControl { get; set; } = true;
 
-    /// <summary>是否允许通过 <c>classisland://plugins/randompicker/...</c> 触发抽选（含显隐路由）。</summary>
+    /// <summary>是否允许通过 <c>classisland://plugins/randompickerpro/...</c> 触发抽选（含显隐路由）。</summary>
     public bool EnableUriPick { get; set; } = true;
 
     /// <summary>
@@ -178,7 +178,7 @@ public class PickerSettings
     public bool EnableHttpApi { get; set; }
 
     /// <summary>本地 HTTP 接口端口。</summary>
-    public int HttpApiPort { get; set; } = 17890;
+    public int HttpApiPort { get; set; } = 7816;
 
     /// <summary>本地 HTTP 接口的令牌。留空表示不校验；填了之后请求要带 <c>token</c> 参数或 <c>X-Picker-Token</c> 头。</summary>
     public string HttpApiToken { get; set; } = string.Empty;

@@ -8,10 +8,10 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
-/// 可选的本地 HTTP 接口：<c>http://127.0.0.1:端口/randompicker/...</c>。
+/// 可选的本地 HTTP 接口：<c>http://127.0.0.1:端口/randompickerpro/...</c>。
 /// </summary>
 /// <remarks>
 /// <b>默认关闭</b>，只绑定 <see cref="IPAddress.Loopback"/>，外部设备连不上；
@@ -19,7 +19,7 @@ namespace ClassIsland.RandomPicker.Services;
 /// 用 <see cref="TcpListener"/> 而不是 <c>HttpListener</c>：后者在 Windows 上需要管理员
 /// 预留 URL ACL，普通用户跑 ClassIsland 会直接抛异常。
 /// <para/>
-/// 只认 GET / POST，只处理 <c>/randompicker</c> 下的路径，响应是最小的 JSON。
+/// 只认 GET / POST，只处理 <c>/randompickerpro</c> 下的路径，响应是最小的 JSON。
 /// 抽选本身交给 <see cref="PickerEventService.Request"/>，由宿主服务切回 UI 线程执行。
 /// </remarks>
 public sealed class PickerHttpApi : IDisposable
@@ -166,7 +166,7 @@ public sealed class PickerHttpApi : IDisposable
                 var path = qIndex < 0 ? target : target[..qIndex];
                 var query = qIndex < 0 ? string.Empty : target[(qIndex + 1)..];
 
-                if (!path.StartsWith("/randompicker", StringComparison.OrdinalIgnoreCase))
+                if (!path.StartsWith("/randompickerpro", StringComparison.OrdinalIgnoreCase))
                 {
                     await WriteAsync(stream, 404, "{\"ok\":false,\"error\":\"not found\"}");
                     return;

@@ -6,10 +6,10 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 
-namespace ClassIsland.RandomPicker.Views;
+namespace ClassIsland.RandomPickerPRO.Views;
 
 /// <summary>
 /// 局部拍照抽人窗口：实时显示摄像头全画面，用户按住左键拖出选框，松开即按框内的人抽选。

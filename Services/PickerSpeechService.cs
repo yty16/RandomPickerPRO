@@ -5,9 +5,9 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using Avalonia.Threading;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
 /// 名单抽人抽中后朗读名字。用 Windows 自带的 SAPI 语音，通过反射调用，
@@ -78,7 +78,7 @@ public sealed class PickerSpeechService : IDisposable
         _thread = new Thread(Run)
         {
             IsBackground = true,
-            Name = "RandomPicker.Speech"
+            Name = "RandomPickerPRO.Speech"
         };
         try
         {

@@ -2,11 +2,11 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using ClassIsland.RandomPicker.Interop;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Interop;
+using ClassIsland.RandomPickerPRO.Models;
 using Microsoft.Extensions.Hosting;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
 /// 全局快捷键服务：ClassIsland 运行期间注册一个系统级热键，按下即切换悬浮窗显隐。

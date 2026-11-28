@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 using Windows.Devices.Enumeration;
 using Windows.Graphics.Imaging;
 using Windows.Media.Capture;
@@ -16,7 +16,7 @@ using Windows.Media.Capture.Frames;
 using Windows.Media.MediaProperties;
 using Windows.Storage.Streams;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>一个摄像头。</summary>
 public sealed record CameraDevice(string Id, string Name);

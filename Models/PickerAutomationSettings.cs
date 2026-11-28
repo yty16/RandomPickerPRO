@@ -1,4 +1,4 @@
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 档案类触发器用的设置：留空表示不限定档案，只按事件本身触发。

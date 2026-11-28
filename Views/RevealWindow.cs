@@ -9,9 +9,9 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Media.Transformation;
 using Avalonia.Threading;
-using ClassIsland.RandomPicker.Interop;
+using ClassIsland.RandomPickerPRO.Interop;
 
-namespace ClassIsland.RandomPicker.Views;
+namespace ClassIsland.RandomPickerPRO.Views;
 
 /// <summary>
 /// 屏幕中央的大字弹窗。抽到谁就把名字亮在屏幕中间，停留几秒后自己淡出。

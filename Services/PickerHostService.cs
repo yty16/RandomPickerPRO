@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Models.Notification;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Views;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Views;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
 /// 插件主体：管住悬浮窗、设置、名单，以及抽中之后往哪儿显示。

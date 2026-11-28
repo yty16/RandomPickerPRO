@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using ClassIsland.PluginShared;
 
-namespace ClassIsland.RandomPicker.Interop;
+namespace ClassIsland.RandomPickerPRO.Interop;
 
 /// <summary>
 /// 把窗口按在最顶层。

@@ -3,26 +3,26 @@ using System.Threading;
 using System.Threading.Tasks;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Models.UriNavigation;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 using Microsoft.Extensions.Hosting;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
-/// 注册 <c>classisland://plugins/randompicker/...</c> 这一族 URL。
+/// 注册 <c>classisland://plugins/randompickerpro/...</c> 这一族 URL。
 /// </summary>
 /// <remarks>
 /// 走宿主公开的 <see cref="IUriNavigationService.HandlePluginsNavigation"/>，
 /// 不自己起协议、不改注册表：ClassIsland 已经把 <c>classisland://</c> 注册好了，
 /// 外部（快捷方式、浏览器、命令行、别的程序通过 IPC）打开这个 URL 就会走到这里。
 /// <para/>
-/// 只注册 <c>randompicker</c> 一个节点，子路径从
+/// 只注册 <c>randompickerpro</c> 一个节点，子路径从
 /// <see cref="UriNavigationEventArgs.ChildrenPathPatterns"/> 里读，
 /// 这样 <c>/photo</c>、<c>/roster</c>、<c>/multi</c> 都能用，也不会和别的插件抢路径。
 /// </remarks>
 public sealed class PickerUriService : IHostedService
 {
-    private const string BasePath = "randompicker";
+    private const string BasePath = "randompickerpro";
 
     private readonly IUriNavigationService _uri;
     private readonly PickerEventService _events;
@@ -63,7 +63,7 @@ public sealed class PickerUriService : IHostedService
         var sub = args.ChildrenPathPatterns.Count > 0
             ? args.ChildrenPathPatterns[^1]
             : string.Empty;
-        // 没有子路径时宿主的 ChildrenPathPatterns 里会留着最后一段本身（"randompicker"）。
+        // 没有子路径时宿主的 ChildrenPathPatterns 里会留着最后一段本身（"randompickerpro"）。
         if (string.Equals(sub, BasePath, StringComparison.OrdinalIgnoreCase))
         {
             sub = string.Empty;

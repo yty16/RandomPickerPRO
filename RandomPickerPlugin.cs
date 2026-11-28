@@ -3,20 +3,20 @@ using System.Reflection;
 using System.Runtime.Loader;
 using ClassIsland.Core.Abstractions;
 using ClassIsland.Core.Extensions.Registry;
-using ClassIsland.RandomPicker.Automation;
-using ClassIsland.RandomPicker.Services;
-using ClassIsland.RandomPicker.Views;
+using ClassIsland.RandomPickerPRO.Automation;
+using ClassIsland.RandomPickerPRO.Services;
+using ClassIsland.RandomPickerPRO.Views;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace ClassIsland.RandomPicker;
+namespace ClassIsland.RandomPickerPRO;
 
 /// <summary>
 /// 随机抽选插件入口。
 /// </summary>
-public class RandomPickerPlugin : PluginBase
+public class RandomPickerPROPlugin : PluginBase
 {
-    private static readonly Assembly SelfAssembly = typeof(RandomPickerPlugin).Assembly;
+    private static readonly Assembly SelfAssembly = typeof(RandomPickerPROPlugin).Assembly;
 
     public override void Initialize(HostBuilderContext context, IServiceCollection services)
     {
@@ -122,7 +122,7 @@ public class RandomPickerPlugin : PluginBase
     }
 
     /// <summary>
-    /// 让 <c>avares://ClassIsland.RandomPicker/...</c> 能被解析到。
+    /// 让 <c>avares://ClassIsland.RandomPickerPRO/...</c> 能被解析到。
     /// </summary>
     /// <remarks>
     /// Avalonia 的资源加载器按名字用 <see cref="Assembly.Load(AssemblyName)"/> 找程序集，走的是

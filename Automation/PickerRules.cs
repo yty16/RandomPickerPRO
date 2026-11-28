@@ -1,12 +1,12 @@
 using System;
 using ClassIsland.Core.Extensions.Registry;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
-using ClassIsland.RandomPicker.Views;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
+using ClassIsland.RandomPickerPRO.Views;
 using ClassIsland.Shared;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ClassIsland.RandomPicker.Automation;
+namespace ClassIsland.RandomPickerPRO.Automation;
 
 /// <summary>
 /// 抽选类「规则」。规则是规则集里的一个条件：触发器发生时，宿主逐条问这些规则是否为真，

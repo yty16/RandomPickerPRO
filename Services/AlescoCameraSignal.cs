@@ -5,7 +5,7 @@ using System.Security.Principal;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
 /// 监听 Alesco 班级的「要用摄像头」信号，收到后立即让出摄像头。
@@ -53,7 +53,7 @@ internal static class AlescoCameraSignal
             var thread = new Thread(() => Run(stop))
             {
                 IsBackground = true,
-                Name = "RandomPicker.AlescoCameraSignal"
+                Name = "RandomPickerPRO.AlescoCameraSignal"
             };
 
             _stop = stop;

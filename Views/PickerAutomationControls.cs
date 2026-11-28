@@ -5,12 +5,12 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Controls;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 using ClassIsland.Shared;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ClassIsland.RandomPicker.Views;
+namespace ClassIsland.RandomPickerPRO.Views;
 
 /// <summary>
 /// 自动化设置控件。全部用代码搭，不写 axaml。

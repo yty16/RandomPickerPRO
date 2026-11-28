@@ -1,6 +1,6 @@
 using System;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>悬浮窗显隐状态变化事件参数。</summary>
 public class FloatingWindowVisibilityEventArgs : EventArgs

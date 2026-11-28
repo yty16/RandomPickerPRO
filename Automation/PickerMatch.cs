@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 
-namespace ClassIsland.RandomPicker.Automation;
+namespace ClassIsland.RandomPickerPRO.Automation;
 
 /// <summary>名字匹配、抽选方式解析这类共用逻辑。</summary>
 internal static class PickerMatch

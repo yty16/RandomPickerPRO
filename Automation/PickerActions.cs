@@ -2,10 +2,10 @@ using System;
 using System.Threading.Tasks;
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Attributes;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 
-namespace ClassIsland.RandomPicker.Automation;
+namespace ClassIsland.RandomPickerPRO.Automation;
 
 /// <summary>把行动设置翻译成一次抽选请求。</summary>
 internal static class PickerActionBuilder

@@ -1,10 +1,10 @@
 using System;
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Attributes;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 
-namespace ClassIsland.RandomPicker.Automation;
+namespace ClassIsland.RandomPickerPRO.Automation;
 
 /// <summary>
 /// 抽选类触发器的共同骨架：加载时订阅 <see cref="PickerEventService.Picked"/>，

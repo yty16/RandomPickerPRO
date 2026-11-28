@@ -1,9 +1,9 @@
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Attributes;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 
-namespace ClassIsland.RandomPicker.Automation;
+namespace ClassIsland.RandomPickerPRO.Automation;
 
 /// <summary>
 /// 朗读状态触发器的共同骨架。朗读跑在后台线程，状态事件由 PickerSpeechService

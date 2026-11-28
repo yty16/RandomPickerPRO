@@ -8,7 +8,7 @@ using System.Runtime.Loader;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>检测到的一张人脸（原始画面的像素坐标）。</summary>
 public sealed record FaceBox(int X, int Y, int Width, int Height, float Score)

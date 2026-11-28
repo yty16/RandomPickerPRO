@@ -1,6 +1,6 @@
 using System;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 一次朗读的状态变化。自动化触发器订阅它，规则读服务端的状态字段。

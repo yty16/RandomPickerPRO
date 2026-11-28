@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>一组人。<see cref="Index"/> 从 1 开始，和设置里保存的轮次记录对应。</summary>
 public sealed record PickGroup(int Index, string Label, IReadOnlyList<string> Members);

@@ -1,6 +1,6 @@
 using System;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 名单档案发生变化时带给自动化触发器的上下文：哪份档案、第几份、哪个文件。

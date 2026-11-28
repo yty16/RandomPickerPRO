@@ -10,11 +10,11 @@ using Avalonia.Animation;
 using Avalonia.Media;
 using Avalonia.Media.Transformation;
 using Avalonia.Threading;
-using ClassIsland.RandomPicker.Interop;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Interop;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 
-namespace ClassIsland.RandomPicker.Views;
+namespace ClassIsland.RandomPickerPRO.Views;
 
 /// <summary>
 /// 抽人用的小悬浮窗：一个圆钮，按一下抽一个，右键（或触摸长按）出设置菜单。

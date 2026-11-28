@@ -1,6 +1,6 @@
 using System;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>这一抽是从哪儿来的。</summary>
 public enum PickSource

@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace ClassIsland.RandomPicker.Interop;
+namespace ClassIsland.RandomPickerPRO.Interop;
 
 /// <summary>
 /// 基于 Win32 全局热键的辅助类。用一个「仅消息」窗口接收 <c>WM_HOTKEY</c>，
@@ -38,13 +38,13 @@ internal sealed class GlobalHotkey : IDisposable
         _onHotkey = onHotkey;
         _wndProc = WndProcCallback;
 
-        _thread = new Thread(Run) { IsBackground = true, Name = "RandomPickerHotkey" };
+        _thread = new Thread(Run) { IsBackground = true, Name = "RandomPickerPROHotkey" };
         _thread.Start();
     }
 
     private void Run()
     {
-        var className = "RandomPickerHotkey_" + Guid.NewGuid().ToString("N");
+        var className = "RandomPickerPROHotkey_" + Guid.NewGuid().ToString("N");
 
         var wc = new WndClassEx
         {

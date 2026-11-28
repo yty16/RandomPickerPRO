@@ -1,7 +1,7 @@
 using System;
-using ClassIsland.RandomPicker.Models;
+using ClassIsland.RandomPickerPRO.Models;
 
-namespace ClassIsland.RandomPicker.Services;
+namespace ClassIsland.RandomPickerPRO.Services;
 
 /// <summary>
 /// 抽选事件的转接点，也是外部调用（URL / HTTP / 自动化动作）请求抽选的入口。

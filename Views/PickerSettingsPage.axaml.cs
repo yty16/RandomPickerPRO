@@ -16,9 +16,9 @@ using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Models.Automation;
-using ClassIsland.RandomPicker.Automation;
-using ClassIsland.RandomPicker.Models;
-using ClassIsland.RandomPicker.Services;
+using ClassIsland.RandomPickerPRO.Automation;
+using ClassIsland.RandomPickerPRO.Models;
+using ClassIsland.RandomPickerPRO.Services;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Models.Automation;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,7 +27,7 @@ using Rule = ClassIsland.Core.Models.Ruleset.Rule;
 using RuleGroup = ClassIsland.Core.Models.Ruleset.RuleGroup;
 using Ruleset = ClassIsland.Core.Models.Ruleset.Ruleset;
 
-namespace ClassIsland.RandomPicker.Views;
+namespace ClassIsland.RandomPickerPRO.Views;
 
 /// <summary>
 /// 名单权重编辑器里的一行。滑条双向绑到 <see cref="WeightValue"/>，
@@ -902,26 +902,26 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
             : "已关闭。classisland:// 链接不会触发抽选（本地 HTTP 接口是独立开关）。";
 
     public string UriExamples =>
-        "classisland://plugins/randompicker/pick                 按当前模式抽一人\n" +
-        "classisland://plugins/randompicker/roster?count=3      名单一次抽 3 人\n" +
-        "classisland://plugins/randompicker/group               抽一个小组\n" +
-        "classisland://plugins/randompicker/photo               拍照抽一人\n" +
-        "classisland://plugins/randompicker/photo?count=2       拍照一次抽 2 人\n" +
-        "classisland://plugins/randompicker/photomulti          拍照一次抽多人（人数见设置）\n" +
-        "classisland://plugins/randompicker/photomulti?count=4  拍照一次抽 4 人\n" +
-        "classisland://plugins/randompicker/mixed               混合抽人（拍照 / 名单随机二选一）\n" +
-        "classisland://plugins/randompicker/mixed?count=3       混合抽 3 人（路线仍随机）\n" +
-        "classisland://plugins/randompicker/multi               一次抽多人（人数见设置）\n" +
-        "classisland://plugins/randompicker/show                显示悬浮窗\n" +
-        "classisland://plugins/randompicker/hide                隐藏悬浮窗\n" +
-        "classisland://plugins/randompicker/toggle              切换悬浮窗显隐\n" +
-        "classisland://plugins/randompicker/speak?text=张三，请上台  朗读指定文字\n" +
-        "classisland://plugins/randompicker/speaklast           重念最近抽中的名字\n" +
-        "classisland://plugins/randompicker/speechon            开启抽中后朗读\n" +
-        "classisland://plugins/randompicker/speechoff           关闭抽中后朗读\n" +
-        "classisland://plugins/randompicker/speechstop          打断当前朗读\n" +
-        "classisland://plugins/randompicker/pick?speech=1       这一抽强制朗读（不改全局开关）\n" +
-        "classisland://plugins/randompicker/pick?kind=roster&roster=text&count=2\n" +
+        "classisland://plugins/randompickerpro/pick                 按当前模式抽一人\n" +
+        "classisland://plugins/randompickerpro/roster?count=3      名单一次抽 3 人\n" +
+        "classisland://plugins/randompickerpro/group               抽一个小组\n" +
+        "classisland://plugins/randompickerpro/photo               拍照抽一人\n" +
+        "classisland://plugins/randompickerpro/photo?count=2       拍照一次抽 2 人\n" +
+        "classisland://plugins/randompickerpro/photomulti          拍照一次抽多人（人数见设置）\n" +
+        "classisland://plugins/randompickerpro/photomulti?count=4  拍照一次抽 4 人\n" +
+        "classisland://plugins/randompickerpro/mixed               混合抽人（拍照 / 名单随机二选一）\n" +
+        "classisland://plugins/randompickerpro/mixed?count=3       混合抽 3 人（路线仍随机）\n" +
+        "classisland://plugins/randompickerpro/multi               一次抽多人（人数见设置）\n" +
+        "classisland://plugins/randompickerpro/show                显示悬浮窗\n" +
+        "classisland://plugins/randompickerpro/hide                隐藏悬浮窗\n" +
+        "classisland://plugins/randompickerpro/toggle              切换悬浮窗显隐\n" +
+        "classisland://plugins/randompickerpro/speak?text=张三，请上台  朗读指定文字\n" +
+        "classisland://plugins/randompickerpro/speaklast           重念最近抽中的名字\n" +
+        "classisland://plugins/randompickerpro/speechon            开启抽中后朗读\n" +
+        "classisland://plugins/randompickerpro/speechoff           关闭抽中后朗读\n" +
+        "classisland://plugins/randompickerpro/speechstop          打断当前朗读\n" +
+        "classisland://plugins/randompickerpro/pick?speech=1       这一抽强制朗读（不改全局开关）\n" +
+        "classisland://plugins/randompickerpro/pick?kind=roster&roster=text&count=2\n" +
         "                                                      用「名单-文字.txt」抽 2 人\n" +
         "查询参数：kind=auto|roster|photo|group|mixed、mode=random|norepeat|photo|group|mixed、\n" +
         "          count=人数、roster=default|main|text、reveal/notify=0|1、\n" +
@@ -941,7 +941,7 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
     }
 
     /// <summary>端口用字符串绑，避免逐字符输入时反复重启监听。</summary>
-    public string HttpApiPortText { get; set; } = "17890";
+    public string HttpApiPortText { get; set; } = "7816";
 
     public string HttpApiTokenText { get; set; } = string.Empty;
 
@@ -966,19 +966,19 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
             }
 
             return api.IsRunning
-                ? $"正在监听 http://127.0.0.1:{Settings.HttpApiPort}/randompicker/…"
+                ? $"正在监听 http://127.0.0.1:{Settings.HttpApiPort}/randompickerpro/…"
                 : (api.LastError ?? "未启动。");
         }
     }
 
     public string HttpExamples =>
-        "http://127.0.0.1:17890/randompicker/roster?count=3\n" +
-        "http://127.0.0.1:17890/randompicker/photo?count=2\n" +
-        "http://127.0.0.1:17890/randompicker/photomulti?count=4\n" +
-        "http://127.0.0.1:17890/randompicker/mixed\n" +
-        "http://127.0.0.1:17890/randompicker/group\n" +
-        "http://127.0.0.1:17890/randompicker/status\n" +
-        "http://127.0.0.1:17890/randompicker/history?limit=20   最近 20 条抽选记录\n" +
+        "http://127.0.0.1:7816/randompickerpro/roster?count=3\n" +
+        "http://127.0.0.1:7816/randompickerpro/photo?count=2\n" +
+        "http://127.0.0.1:7816/randompickerpro/photomulti?count=4\n" +
+        "http://127.0.0.1:7816/randompickerpro/mixed\n" +
+        "http://127.0.0.1:7816/randompickerpro/group\n" +
+        "http://127.0.0.1:7816/randompickerpro/status\n" +
+        "http://127.0.0.1:7816/randompickerpro/history?limit=20   最近 20 条抽选记录\n" +
         "设了令牌就加 &token=你的令牌（或 X-Picker-Token 请求头）。";
 
     private void SyncHttpFields()
@@ -992,7 +992,7 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
     {
         if (!int.TryParse(HttpApiPortText, out var port) || port is < 1024 or > 65535)
         {
-            port = 17890;
+            port = 7816;
             HttpApiPortText = port.ToString(CultureInfo.InvariantCulture);
         }
 

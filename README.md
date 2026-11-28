@@ -138,7 +138,7 @@
 - **悬浮窗缩放系数**：0.5× ~ 2.0× 自由缩放，适配不同屏幕（设置页滑条）。  
   |  |  |  |  |  |  
   | --- | --- | --- | --- | --- |
-- **悬浮窗显隐 URL / HTTP**：`classisland://plugins/randompicker/show|hide|toggle`，HTTP 接口同名路由 `/randompicker/show|hide|toggle`。
+- **悬浮窗显隐 URL / HTTP**：`classisland://plugins/randompickerpro/show|hide|toggle`，HTTP 接口同名路由 `/randompickerpro/show|hide|toggle`。
 
 ## 课堂控制
 
@@ -164,16 +164,16 @@
 
 | 链接                                                  | 作用                |
 | --------------------------------------------------- | ----------------- |
-| `classisland://plugins/randompicker/pick`           | 按当前模式抽一人          |
-| `classisland://plugins/randompicker/roster`         | 按名单抽一人            |
-| `classisland://plugins/randompicker/roster?count=3` | 名单一次抽 3 人         |
-| `classisland://plugins/randompicker/group`          | 抽一个小组             |
-| `classisland://plugins/randompicker/photo`          | 拍照抽一人             |
-| `classisland://plugins/randompicker/photo?count=2`  | 拍照一次抽 2 人         |
-| `classisland://plugins/randompicker/multi`          | 一次抽多人（人数用设置页的默认值） |
-| `classisland://plugins/randompicker/show`           | 显示悬浮窗             |
-| `classisland://plugins/randompicker/hide`           | 隐藏悬浮窗             |
-| `classisland://plugins/randompicker/toggle`         | 切换悬浮窗显隐           |
+| `classisland://plugins/randompickerpro/pick`           | 按当前模式抽一人          |
+| `classisland://plugins/randompickerpro/roster`         | 按名单抽一人            |
+| `classisland://plugins/randompickerpro/roster?count=3` | 名单一次抽 3 人         |
+| `classisland://plugins/randompickerpro/group`          | 抽一个小组             |
+| `classisland://plugins/randompickerpro/photo`          | 拍照抽一人             |
+| `classisland://plugins/randompickerpro/photo?count=2`  | 拍照一次抽 2 人         |
+| `classisland://plugins/randompickerpro/multi`          | 一次抽多人（人数用设置页的默认值） |
+| `classisland://plugins/randompickerpro/show`           | 显示悬浮窗             |
+| `classisland://plugins/randompickerpro/hide`           | 隐藏悬浮窗             |
+| `classisland://plugins/randompickerpro/toggle`         | 切换悬浮窗显隐           |
 
 抽人类链接还可以追加查询参数（`?参数=值&参数=值`）：
 
@@ -186,23 +186,23 @@
 | `reveal` | `0` / `1`                                 | 是否弹中央大字             |
 | `notify` | `0` / `1`                                 | 是否发 ClassIsland 提醒  |
 
-完整示例：`classisland://plugins/randompicker/roster?count=2&mode=norepeat&notify=0`
+完整示例：`classisland://plugins/randompickerpro/roster?count=2&mode=norepeat&notify=0`
 
 ### 本地 HTTP（默认关闭、只监听 127.0.0.1）
 
-先在设置页打开「本地 HTTP 接口」，端口默认 17890；设了令牌就在链接后加 `&token=你的令牌`。  
+先在设置页打开「本地 HTTP 接口」，端口默认 7816；设了令牌就在链接后加 `&token=你的令牌`。  
 查询参数与 classisland:// 完全相同：
 
 ```text
-http://127.0.0.1:17890/randompicker/pick
-http://127.0.0.1:17890/randompicker/roster?count=3
-http://127.0.0.1:17890/randompicker/group
-http://127.0.0.1:17890/randompicker/photo?count=2
-http://127.0.0.1:17890/randompicker/multi
-http://127.0.0.1:17890/randompicker/show
-http://127.0.0.1:17890/randompicker/hide
-http://127.0.0.1:17890/randompicker/toggle
-http://127.0.0.1:17890/randompicker/status
+http://127.0.0.1:7816/randompickerpro/pick
+http://127.0.0.1:7816/randompickerpro/roster?count=3
+http://127.0.0.1:7816/randompickerpro/group
+http://127.0.0.1:7816/randompickerpro/photo?count=2
+http://127.0.0.1:7816/randompickerpro/multi
+http://127.0.0.1:7816/randompickerpro/show
+http://127.0.0.1:7816/randompickerpro/hide
+http://127.0.0.1:7816/randompickerpro/toggle
+http://127.0.0.1:7816/randompickerpro/status
 ```
 
 最后一条 `/status` 不触发抽选，返回 JSON 状态（是否在监听、当前模式、名单人数、最近抽中的人）。
@@ -290,15 +290,15 @@ http://127.0.0.1:17890/randompicker/status
 `classisland://` 与本地 HTTP 接口同名路由，以下路径两种入口都可用：
 
 ```
-classisland://plugins/randompicker/photomulti          拍照一次抽多人（人数取设置）
-classisland://plugins/randompicker/photomulti?count=4  拍照一次抽 4 人
-classisland://plugins/randompicker/mixed               混合抽人（拍照 / 名单随机二选一）
-classisland://plugins/randompicker/mixed?count=3       混合抽 3 人（路线仍随机）
-classisland://plugins/randompicker/pick?kind=mixed     按混合模式抽一次
-classisland://plugins/randompicker/pick?mode=mixed     同上
+classisland://plugins/randompickerpro/photomulti          拍照一次抽多人（人数取设置）
+classisland://plugins/randompickerpro/photomulti?count=4  拍照一次抽 4 人
+classisland://plugins/randompickerpro/mixed               混合抽人（拍照 / 名单随机二选一）
+classisland://plugins/randompickerpro/mixed?count=3       混合抽 3 人（路线仍随机）
+classisland://plugins/randompickerpro/pick?kind=mixed     按混合模式抽一次
+classisland://plugins/randompickerpro/pick?mode=mixed     同上
 ```
 
-本地 HTTP 把前缀换成 `http://127.0.0.1:17890/randompicker/` 即可，例如 `/randompicker/photomulti?count=4`、`/randompicker/mixed`。
+本地 HTTP 把前缀换成 `http://127.0.0.1:7816/randompickerpro/` 即可，例如 `/randompickerpro/photomulti?count=4`、`/randompickerpro/mixed`。
 
 查询参数新增 `kind=mixed` 与 `mode=mixed`；不带子路径的 `/pick` 在插件当前模式为「混合抽人」时也会走混合模式。
 
@@ -329,7 +329,7 @@ classisland://plugins/randompicker/pick?mode=mixed     同上
 - 记录文件：插件配置目录下的 `抽选记录.json`，纯文本、中文不转义，可以直接打开看。
 - 设置页「抽选记录」区块逐条列出记录，B 版路径**可选中复制**，点「打开」直接看图；另有「打开记录文件」「所在文件夹」「导出 CSV」「清空记录」（清空要点两次确认）。
 - 悬浮窗右键菜单新增「打开抽选记录」，不用进设置页也能翻。
-- 本地 HTTP 新增 `/randompicker/history?limit=20`，返回最近记录（含名字、时间状态与照片路径）；`/status` 也补上了 `history` 条数，以及最近一次抽选的 `lessonState` / `photos`。
+- 本地 HTTP 新增 `/randompickerpro/history?limit=20`，返回最近记录（含名字、时间状态与照片路径）；`/status` 也补上了 `history` 条数，以及最近一次抽选的 `lessonState` / `photos`。
 - 「记录抽选历史」开关默认开；「最多保留条数」可填 10 ~ 10000（默认 500），超出时丢掉最旧的；关掉开关后已有记录保留。  
   |  |  |  
   | --- | --- |
@@ -478,7 +478,7 @@ classisland://plugins/randompicker/pick?mode=mixed     同上
 
 | 路径                                                                                         | 作用                     |
 | ------------------------------------------------------------------------------------------ | ---------------------- |
-| `classisland://plugins/randompicker/speak?text=张三，请上台`                                     | 朗读指定文字（文本做 URL 编码）     |
+| `classisland://plugins/randompickerpro/speak?text=张三，请上台`                                     | 朗读指定文字（文本做 URL 编码）     |
 | `.../speak?text=张三&voice=Microsoft Huihui Desktop - Chinese (Simplified)&rate=2&volume=80` | 指定语音 / 语速 / 音量，不写就跟随设置 |
 | `.../speaklast`                                                                            | 重念最近抽中的名字              |
 | `.../speechon` / `.../speechoff`                                                           | 开启 / 关闭抽中后朗读           |
@@ -486,7 +486,7 @@ classisland://plugins/randompicker/pick?mode=mixed     同上
 
 |                                   |                                                                                                                                                                                                                     |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 抽选链接还新增**只影响这一抽**的覆盖参数：\`speech=0 | 1` 决定这次读不读（不改全局开关），`voice=` 指定语音，`rate=`（-10~10）与 `volume=`（0~100）临时调整声音。例如 `classisland://plugins/randompicker/roster?count=2\&speech=1\&rate=2`：名单抽 2 人并放慢语速朗读，全局设置保持原样。HTTP 接口把同样的路径放到 `/randompicker/...\` 下即可。 |
+| 抽选链接还新增**只影响这一抽**的覆盖参数：\`speech=0 | 1` 决定这次读不读（不改全局开关），`voice=` 指定语音，`rate=`（-10~10）与 `volume=`（0~100）临时调整声音。例如 `classisland://plugins/randompickerpro/roster?count=2\&speech=1\&rate=2`：名单抽 2 人并放慢语速朗读，全局设置保持原样。HTTP 接口把同样的路径放到 `/randompickerpro/...\` 下即可。 |
 
 
 
@@ -496,9 +496,9 @@ classisland://plugins/randompicker/pick?mode=mixed     同上
 
 本 fork 的插件 id 从 `gordon.randompicker` 改为 `yty16.randompickerpro`，因此可以和原版插件**同时安装、互不覆盖**。两者的设置、名单、抽选记录分别放在各自的插件目录里。
 
-随 id 一起改动的还有全部自动化条目的标识（行动的 `yty16.randompicker.action.*`、触发器的 `yty16.randompicker.trigger.*`、规则的 `yty16.randompicker.rule.*`），以及设置页 id。原版已配置好的自动化不会受影响。
+随 id 一起改动的还有全部自动化条目的标识（行动的 `yty16.randompickerpro.action.*`、触发器的 `yty16.randompickerpro.trigger.*`、规则的 `yty16.randompickerpro.rule.*`），以及设置页 id。原版已配置好的自动化不会受影响。
 
-外部控制入口保持不变：URL 仍是 `classisland://plugins/randompicker/...`，本地 HTTP 仍是 `/randompicker/...`、默认端口 17890。两个插件同时启用 HTTP 时会争用同一端口，后启动的那个会在设置页提示端口占用；把其中一个的端口改掉即可，HTTP 默认关闭，一般不影响使用。
+外部控制入口在本版已独立为 `classisland://plugins/randompickerpro/...` 与本地 HTTP `/randompickerpro/...`、默认端口 7816，详见 4.0.1.8 章节。
 
 ## 从旧版迁移数据
 
@@ -510,5 +510,22 @@ classisland://plugins/randompicker/pick?mode=mixed     同上
 - **开始迁移**：只复制新目录里缺失的文件，**不覆盖**现有数据，也**不改动**旧插件目录（原版仍可正常使用）。
 
 迁移完成后重启 ClassIsland，让设置完全生效。名单和抽选记录复制后立即可用。
+
+# （4.0.1.8 · 完全独立版 · yty16）
+
+本版把 PRO 与原版在所有可见标识上彻底分开，两个插件同时安装时**路由、端口、程序集三者都不冲突**，可以放心同时启用。
+
+| 项目 | 原版 | 本版（RandomPickerPRO） |
+| --- | --- | --- |
+| 插件 id | `gordon.randompicker` | `yty16.randompickerpro` |
+| 程序集 / DLL | `ClassIsland.RandomPicker.dll` | `ClassIsland.RandomPickerPRO.dll` |
+| classisland:// 路由 | `plugins/randompicker/...` | `plugins/randompickerpro/...` |
+| 本地 HTTP 路由 | `/randompicker/...` | `/randompickerpro/...` |
+| 本地 HTTP 端口 | 17890 | 7816 |
+
+- 程序集名、根命名空间、入口类名、内部事件源名全部改为 `RandomPickerPRO`，两个插件的 DLL 不再同名，避免宿主按程序集简单名解析时相互串用。
+- URL 路由改成 `randompickerpro` 节点：原版和本版各自的 `classisland://` 链接互不触发，两个插件可同时启用外部控制。
+- 本地 HTTP 默认端口改为 **7816**，路由前缀改为 `/randompickerpro/`；即使两个插件都开了 HTTP 也不会争用端口。已保存设置的用户若沿用旧端口，可在设置页把端口改成 7816。
+- 从旧版迁移数据的源 id 仍是 `gordon.randompicker`，迁移逻辑不受本次改名影响；原作者的 MIT 署名链接按协议保留。
 
 由hy4辅助生成

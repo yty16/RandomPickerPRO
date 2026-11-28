@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace ClassIsland.RandomPicker.Models;
+namespace ClassIsland.RandomPickerPRO.Models;
 
 /// <summary>
 /// 一次抽选完成后的结果。自动化触发器订阅它，规则读它，URL 接口也可以拿它回 JSON。
