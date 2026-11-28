@@ -1,6 +1,8 @@
+***【***[***本项目***](https://github.com/yty16/RandomPickerPRO)***是项目***[***Gordonynh***](https://github.com/Gordonynh)***的***[***RandomPicker***](https://github.com/Gordonynh/RandomPicker)***的升级版（pro），修复了部分功能问题并增加了更多的模式、自动化和拓展功能】***
+
 # 随机抽选
 
-桌面上的一个小圆钮，按一下抽一个人。
+桌面上的一个小圆钮，按一下抽一个人
 
 ## 怎么用
 
@@ -57,7 +59,7 @@
 
 - **摄像头保持时间**（默认 0，即用完立刻关）：打开摄像头要 0.2~1.5 秒，首帧还得再等一会儿；  
   开着的时候每帧只要几十毫秒。调大后抽完先不关，连着抽几乎是瞬时的，  
-  代价是这期间摄像头指示灯亮着、摄像头被占用，到点自动关掉。页面上也有「立刻关闭」。
+  代价是这期间摄像头指示灯亮着、摄像头被占用，到点自动关掉。页面上也有「立刻关闭」。  
   从旧版本升级时，已保存的设置保持不变。
 - **人脸分数阈值**（默认 0.50）：0.50 检出 97 人，0.70 只剩 60 人，  
   而 **OpenCV 默认的 0.90 只有 1 人**——那个默认值在人多的场景下完全不能用。
@@ -68,11 +70,11 @@
 
 教室大屏上的 Alesco 班级（看班）和本插件可能用同一个摄像头，两者按以下规则协调：
 
-- **先共享、后独占**：拍照时先以共享只读方式打开摄像头，Alesco 班级正在使用时也能取到画面；
+- **先共享、后独占**：拍照时先以共享只读方式打开摄像头，Alesco 班级正在使用时也能取到画面；  
   共享方式打不开或取不到画面时，才退回独占方式。共享方式下沿用摄像头当前的分辨率
 - **拍完即关**：默认不保持摄像头开启
-- **主动让路**：Alesco 班级拍照或取流前会发出信号（具名事件 `Local\Alesco.CameraWanted`）。
-  插件收到后立即关闭摄像头，并在 60 秒内不再打开；这期间点击拍照抽人，
+- **主动让路**：Alesco 班级拍照或取流前会发出信号（具名事件 `Local\Alesco.CameraWanted`）。  
+  插件收到后立即关闭摄像头，并在 60 秒内不再打开；这期间点击拍照抽人，  
   会提示「摄像头正被看班使用」并改为按名单抽取。插件停止时监听随之结束
 
 ### 回避最近抽过的人
@@ -119,10 +121,11 @@
 
 ---
 
-# 二次开发版本说明（4.0.0.0 · yty16）
+# pro版开发版本说明（4.0.0.0 · yty16）
 
-以上为原作者 GordonYoung 的原始 README，内容未做任何改动。以下单独记录本分支  
-（fork 自 [Gordonynh/RandomPicker](https://github.com/Gordonynh/RandomPicker)）新增与改进的功能。  
+以上为原作者 [GordonYoung](https://github.com/Gordonynh) 的[原始 README](https://github.com/Gordonynh/RandomPicker/blob/main/README.md)，内容未做任何改动。以下单独记录本版本新增与改进的功能。  
+
+
 新增功能
 
 - **多份名单**：共 5 份（`名单.txt` ~ `名单5.txt`），悬浮窗右键菜单或设置页切换，权重跨名单共用。
@@ -135,9 +138,9 @@
 
 - **隐藏后可恢复**：悬浮窗右键「隐藏悬浮窗」后，设置页开关、快捷键、URL、自动化行动都能叫回来，无需重启。
 - **全局快捷键**：默认 `Ctrl + Alt + R`，任意界面一键切换悬浮窗显隐（可在设置页改组合键，占用时自动失效）。
-- **悬浮窗缩放系数**：0.5× ~ 2.0× 自由缩放，适配不同屏幕（设置页滑条）。  
-  |  |  |  |  |  |  
-  | --- | --- | --- | --- | --- |
+- **悬浮窗缩放系数**：0.5× ~ 2.0× 自由缩放，适配不同屏幕（设置页滑条）。
+  |   |   |   |   |   |
+  | - | - | - | - | - |
 - **悬浮窗显隐 URL / HTTP**：`classisland://plugins/randompickerpro/show|hide|toggle`，HTTP 接口同名路由 `/randompickerpro/show|hide|toggle`。
 
 ## 课堂控制
@@ -162,8 +165,8 @@
 
 不用开任何开关，装好插件就能用：
 
-| 链接                                                  | 作用                |
-| --------------------------------------------------- | ----------------- |
+| 链接                                                     | 作用                |
+| ------------------------------------------------------ | ----------------- |
 | `classisland://plugins/randompickerpro/pick`           | 按当前模式抽一人          |
 | `classisland://plugins/randompickerpro/roster`         | 按名单抽一人            |
 | `classisland://plugins/randompickerpro/roster?count=3` | 名单一次抽 3 人         |
@@ -325,14 +328,15 @@ classisland://plugins/randompickerpro/pick?mode=mixed     同上
 | 备注        | 例如拍照失败退回名单的原因                                                                 |
 | B 版特写图片位置 | 拍照抽人且开启「保存照片」时，记录每个抽中者 `-B.png` / `-B2.png`… 的**完整路径**；A 版全图路径另记一栏            |
 
+
 - 科目名通过反射读课程服务的 `CurrentSubject.Name`，不同宿主版本读不到时只是少了科目名，状态（上课 / 课间）照常记录，不会报错。
 - 记录文件：插件配置目录下的 `抽选记录.json`，纯文本、中文不转义，可以直接打开看。
 - 设置页「抽选记录」区块逐条列出记录，B 版路径**可选中复制**，点「打开」直接看图；另有「打开记录文件」「所在文件夹」「导出 CSV」「清空记录」（清空要点两次确认）。
 - 悬浮窗右键菜单新增「打开抽选记录」，不用进设置页也能翻。
 - 本地 HTTP 新增 `/randompickerpro/history?limit=20`，返回最近记录（含名字、时间状态与照片路径）；`/status` 也补上了 `history` 条数，以及最近一次抽选的 `lessonState` / `photos`。
-- 「记录抽选历史」开关默认开；「最多保留条数」可填 10 ~ 10000（默认 500），超出时丢掉最旧的；关掉开关后已有记录保留。  
-  |  |  |  
-  | --- | --- |
+- 「记录抽选历史」开关默认开；「最多保留条数」可填 10 ~ 10000（默认 500），超出时丢掉最旧的；关掉开关后已有记录保留。
+  |   |   |
+  | - | - |
 - 导出 CSV 为 UTF-8 带 BOM，Excel 双击不乱码；多个 B 版路径在同一格里用 `|` 分隔。
 - **隐私**：只写本机文本，不复制 / 内嵌照片、不上传、不进自动化事件；照片本身仍由「保存照片」开关独立控制（默认关）。记录里只有路径，删掉照片后路径仍在但点开会提示不存在。
 
@@ -345,7 +349,6 @@ classisland://plugins/randompickerpro/pick?mode=mixed     同上
 | 允许外部控制（总开关）                 | `classisland://` 链接 + 本地 HTTP 接口的**全部**路由   |
 | 允许 classisland:// 链接控制（分开关） | 只管 URL 这一路，包括抽人和 `show` / `hide` / `toggle` |
 | 本地 HTTP 接口（分开关）             | 只管 `127.0.0.1` 上的监听                         |
-
 
 - 总开关**默认开**，升级前的行为不变。关掉时 URL 一律忽略、HTTP 立即停止监听（不需要再点「应用」）；重新打开即按分开关的原设置恢复。
 - 两个分开关彼此独立、状态会保留：总开关关闭不会重置它们。总开关打开时，URL 与网络各自仍受自己的分开关控制。
@@ -478,17 +481,15 @@ classisland://plugins/randompickerpro/pick?mode=mixed     同上
 
 | 路径                                                                                         | 作用                     |
 | ------------------------------------------------------------------------------------------ | ---------------------- |
-| `classisland://plugins/randompickerpro/speak?text=张三，请上台`                                     | 朗读指定文字（文本做 URL 编码）     |
+| `classisland://plugins/randompickerpro/speak?text=张三，请上台`                                  | 朗读指定文字（文本做 URL 编码）     |
 | `.../speak?text=张三&voice=Microsoft Huihui Desktop - Chinese (Simplified)&rate=2&volume=80` | 指定语音 / 语速 / 音量，不写就跟随设置 |
 | `.../speaklast`                                                                            | 重念最近抽中的名字              |
 | `.../speechon` / `.../speechoff`                                                           | 开启 / 关闭抽中后朗读           |
 | `.../speechstop`                                                                           | 打断当前朗读                 |
 
-|                                   |                                                                                                                                                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                                   |                                                                                                                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 抽选链接还新增**只影响这一抽**的覆盖参数：\`speech=0 | 1` 决定这次读不读（不改全局开关），`voice=` 指定语音，`rate=`（-10~10）与 `volume=`（0~100）临时调整声音。例如 `classisland://plugins/randompickerpro/roster?count=2\&speech=1\&rate=2`：名单抽 2 人并放慢语速朗读，全局设置保持原样。HTTP 接口把同样的路径放到 `/randompickerpro/...\` 下即可。 |
-
-
 
 # （4.0.1.7 · RandomPickerPRO · yty16）
 
@@ -515,17 +516,25 @@ classisland://plugins/randompickerpro/pick?mode=mixed     同上
 
 本版把 PRO 与原版在所有可见标识上彻底分开，两个插件同时安装时**路由、端口、程序集三者都不冲突**，可以放心同时启用。
 
-| 项目 | 原版 | 本版（RandomPickerPRO） |
-| --- | --- | --- |
-| 插件 id | `gordon.randompicker` | `yty16.randompickerpro` |
-| 程序集 / DLL | `ClassIsland.RandomPicker.dll` | `ClassIsland.RandomPickerPRO.dll` |
-| classisland:// 路由 | `plugins/randompicker/...` | `plugins/randompickerpro/...` |
-| 本地 HTTP 路由 | `/randompicker/...` | `/randompickerpro/...` |
-| 本地 HTTP 端口 | 17890 | 7816 |
+| 项目                | 原版                             | 本版（RandomPickerPRO）               |
+| ----------------- | ------------------------------ | --------------------------------- |
+| 插件 id             | `gordon.randompicker`          | `yty16.randompickerpro`           |
+| 程序集 / DLL         | `ClassIsland.RandomPicker.dll` | `ClassIsland.RandomPickerPRO.dll` |
+| classisland:// 路由 | `plugins/randompicker/...`     | `plugins/randompickerpro/...`     |
+| 本地 HTTP 路由        | `/randompicker/...`            | `/randompickerpro/...`            |
+| 本地 HTTP 端口        | 17890                          | 7816                              |
 
 - 程序集名、根命名空间、入口类名、内部事件源名全部改为 `RandomPickerPRO`，两个插件的 DLL 不再同名，避免宿主按程序集简单名解析时相互串用。
 - URL 路由改成 `randompickerpro` 节点：原版和本版各自的 `classisland://` 链接互不触发，两个插件可同时启用外部控制。
 - 本地 HTTP 默认端口改为 **7816**，路由前缀改为 `/randompickerpro/`；即使两个插件都开了 HTTP 也不会争用端口。已保存设置的用户若沿用旧端口，可在设置页把端口改成 7816。
 - 从旧版迁移数据的源 id 仍是 `gordon.randompicker`，迁移逻辑不受本次改名影响；原作者的 MIT 署名链接按协议保留。
+
+# 许可证（GPL-3.0-or-later）
+
+本 fork（RandomPickerPRO）整体以 **GPL-3.0-or-later**（GNU General Public License 第 3 版或任何更新版本）授权，完整许可文本见仓库根目录的 `LICENSE`。
+
+上游项目 [Gordonynh/RandomPicker](https://github.com/Gordonynh/RandomPicker) 使用 MIT 协议。MIT 允许再许可（sublicense），同时要求在副本中保留原版权声明与许可文本，因此本仓库另附 `LICENSE-UPSTREAM`，原样保留 GordonYoung 的 MIT 声明。上方原作者 README 中的「MIT 协议」仅指上游原作，本 fork 的授权以本章节和 `LICENSE` 为准。
+
+随包分发的第三方组件（ONNX Runtime、YuNet 人脸检测模型等）按各自上游许可分发，属于独立第三方组件，不随本 fork 转为 GPL；具体许可文本见各上游项目。
 
 由hy4辅助生成
