@@ -1646,7 +1646,7 @@ public class PickerHostService : IHostedService
 
         var request = new NotificationRequest
         {
-            MaskContent = NotificationContent.CreateTwoIconsMask("随机抽选", hasRightIcon: false, factory: x =>
+            MaskContent = NotificationContent.CreateTwoIconsMask("RandomPickerPRO", hasRightIcon: false, factory: x =>
             {
                 // 遮罩只是个引子，压得短一点，让名字尽快出来；连着抽时也不至于一直卡在遮罩上。
                 x.Duration = TimeSpan.FromSeconds(0.9);

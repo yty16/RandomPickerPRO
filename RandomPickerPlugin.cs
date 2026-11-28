@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 namespace ClassIsland.RandomPickerPRO;
 
 /// <summary>
-/// 随机抽选插件入口。
+/// RandomPickerPRO 插件入口。
 /// </summary>
 public class RandomPickerPROPlugin : PluginBase
 {

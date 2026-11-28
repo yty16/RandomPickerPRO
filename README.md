@@ -302,7 +302,7 @@ classisland://plugins/randompickerpro/pick?mode=mixed     同上
 
 查询参数新增 `kind=mixed` 与 `mode=mixed`；不带子路径的 `/pick` 在插件当前模式为「混合抽人」时也会走混合模式。
 
-自动化「添加行动 → 随机抽选」新增两项：
+自动化「添加行动 → RandomPickerPRO」新增两项：
 
 | 行动    | 行为                                     |
 | ----- | -------------------------------------- |
@@ -365,7 +365,7 @@ classisland://plugins/randompickerpro/pick?mode=mixed     同上
 
 ## 名单档案自动化与抽选模式闸门
 
-本轮把名单档案接进了自动化，并补上可由行动控制的抽选限制。全部入口都在「添加行动 / 触发器 / 规则集 → 随机抽选」里。
+本轮把名单档案接进了自动化，并补上可由行动控制的抽选限制。全部入口都在「添加行动 / 触发器 / 规则集 → RandomPickerPRO」里。
 
 ### 新增行动（8 个）
 
