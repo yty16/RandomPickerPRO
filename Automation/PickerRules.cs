@@ -19,18 +19,18 @@ namespace ClassIsland.RandomPicker.Automation;
 /// </remarks>
 public static class PickerRules
 {
-    public const string LastNameId = "gordon.randompicker.rule.lastName";
-    public const string LastSourceId = "gordon.randompicker.rule.lastSource";
-    public const string RemainingId = "gordon.randompicker.rule.remaining";
-    public const string PositionOffsetId = "gordon.randompicker.rule.positionOffset";
-    public const string CurrentProfileId = "gordon.randompicker.rule.currentProfile";
-    public const string LastProfileId = "gordon.randompicker.rule.lastProfile";
-    public const string ProfileNamesId = "gordon.randompicker.rule.profileNameCount";
-    public const string ProfileCountId = "gordon.randompicker.rule.profileCount";
-    public const string CurrentProfileNamesId = "gordon.randompicker.rule.currentProfileNames";
-    public const string SpeechEnabledId = "gordon.randompicker.rule.speechEnabled";
-    public const string SpeechBusyId = "gordon.randompicker.rule.speechBusy";
-    public const string SpeechTextId = "gordon.randompicker.rule.speechText";
+    public const string LastNameId = "yty16.randompickerpro.rule.lastName";
+    public const string LastSourceId = "yty16.randompickerpro.rule.lastSource";
+    public const string RemainingId = "yty16.randompickerpro.rule.remaining";
+    public const string PositionOffsetId = "yty16.randompickerpro.rule.positionOffset";
+    public const string CurrentProfileId = "yty16.randompickerpro.rule.currentProfile";
+    public const string LastProfileId = "yty16.randompickerpro.rule.lastProfile";
+    public const string ProfileNamesId = "yty16.randompickerpro.rule.profileNameCount";
+    public const string ProfileCountId = "yty16.randompickerpro.rule.profileCount";
+    public const string CurrentProfileNamesId = "yty16.randompickerpro.rule.currentProfileNames";
+    public const string SpeechEnabledId = "yty16.randompickerpro.rule.speechEnabled";
+    public const string SpeechBusyId = "yty16.randompickerpro.rule.speechBusy";
+    public const string SpeechTextId = "yty16.randompickerpro.rule.speechText";
 
     /// <summary>最近抽中的人是（可填多个名字）。</summary>
     public static bool LastName(object? settings)

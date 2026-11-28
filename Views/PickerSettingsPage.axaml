@@ -724,6 +724,26 @@
                 </StackPanel>
             </controls:SettingsExpander>
 
+            <Separator Margin="0 16 0 4"/>
+            <ci:IconText Glyph="&#xCC20;" Text="从旧版迁移数据" Margin="0 0 0 4"/>
+
+            <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xECC5;}"
+                                       Header="从 gordon.randompicker 迁移名单和设置"
+                                       Description="{Binding MigrationSummary}">
+                <StackPanel Margin="0 8 0 4" Spacing="8">
+                    <TextBlock Text="{Binding MigrationDetail}" TextWrapping="Wrap"
+                               FontSize="12" Opacity="0.85" IsVisible="{Binding HasMigrationDetail}"/>
+                    <TextBlock Text="从旧 id 目录复制名单、设置、抽选记录和照片到当前目录。只复制缺失的文件，不会覆盖现有数据，也不会改动旧插件。迁移后重启 ClassIsland 让设置完全生效。"
+                               TextWrapping="Wrap" FontSize="12" Opacity="0.7"/>
+                </StackPanel>
+                <controls:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button Click="OnPreviewMigration" Content="检查" Padding="12 4"/>
+                        <Button Click="OnRunMigration" Content="开始迁移" Padding="12 4"/>
+                    </StackPanel>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+
         </StackPanel>
     </ScrollViewer>
 </ci:SettingsPageBase>

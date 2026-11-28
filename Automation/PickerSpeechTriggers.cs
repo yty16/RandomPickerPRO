@@ -27,28 +27,28 @@ public abstract class SpeechTriggerBase(PickerSpeechService speech) : TriggerBas
 }
 
 /// <summary>开始朗读时（抽中名字、试听、行动朗读都一样）。</summary>
-[TriggerInfo("gordon.randompicker.trigger.speechStarted", "开始朗读时", "\uE8A5")]
+[TriggerInfo("yty16.randompickerpro.trigger.speechStarted", "开始朗读时", "\uE8A5")]
 public sealed class SpeechStartedTrigger(PickerSpeechService speech) : SpeechTriggerBase(speech)
 {
     protected override bool ShouldFire(SpeechEventArgs e) => e.State == "started";
 }
 
 /// <summary>一句朗读自然念完时。</summary>
-[TriggerInfo("gordon.randompicker.trigger.speechFinished", "朗读完成时", "\uE8A5")]
+[TriggerInfo("yty16.randompickerpro.trigger.speechFinished", "朗读完成时", "\uE8A5")]
 public sealed class SpeechFinishedTrigger(PickerSpeechService speech) : SpeechTriggerBase(speech)
 {
     protected override bool ShouldFire(SpeechEventArgs e) => e.State == "finished";
 }
 
 /// <summary>朗读被新一轮抽人、打断行动或关闭朗读打断时。</summary>
-[TriggerInfo("gordon.randompicker.trigger.speechCancelled", "朗读被打断时", "\uE8A5")]
+[TriggerInfo("yty16.randompickerpro.trigger.speechCancelled", "朗读被打断时", "\uE8A5")]
 public sealed class SpeechCancelledTrigger(PickerSpeechService speech) : SpeechTriggerBase(speech)
 {
     protected override bool ShouldFire(SpeechEventArgs e) => e.State == "cancelled";
 }
 
 /// <summary>朗读内容匹配指定文字时（支持多个关键词、包含匹配）。</summary>
-[TriggerInfo("gordon.randompicker.trigger.speechText", "朗读内容包含指定文字时", "\uE8A5")]
+[TriggerInfo("yty16.randompickerpro.trigger.speechText", "朗读内容包含指定文字时", "\uE8A5")]
 public sealed class SpeechTextTrigger(PickerSpeechService speech)
     : TriggerBase<PickerNameMatchSettings>
 {

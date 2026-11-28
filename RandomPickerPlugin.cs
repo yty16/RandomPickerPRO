@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using System.Runtime.Loader;
 using ClassIsland.Core.Abstractions;
@@ -29,6 +30,19 @@ public class RandomPickerPlugin : PluginBase
         services.AddNotificationProvider<PickerNotificationProvider>();
 
         var configFolder = PluginConfigFolder;
+
+        // 改 id 后老用户的数据还在 gordon.randompicker 目录。首次启动（新目录还没有
+        // 设置/名单）自动拷过来，避免升级后名单凭空消失；原版目录只复制不改动。
+        var migration = new LegacyDataMigrationService(configFolder);
+        try
+        {
+            migration.TryAutoMigrateOnFirstRun();
+        }
+        catch (Exception)
+        {
+            // 自动迁移失败不能拦住插件启动，设置页还有手动入口。
+        }
+        services.AddSingleton(migration);
 
         // 事件转接点是所有外部入口（URL / HTTP / 自动化）的公共依赖，先注册成单例。
         var events = new PickerEventService();

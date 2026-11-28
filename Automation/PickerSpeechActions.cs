@@ -28,7 +28,7 @@ internal static class SpeechActionHelper
 }
 
 /// <summary>按设定的文字朗读一遍，可单独指定语音 / 语速 / 音量。</summary>
-[ActionInfo("gordon.randompicker.action.speak", "朗读一段文字", "\uE8A5",
+[ActionInfo("yty16.randompickerpro.action.speak", "朗读一段文字", "\uE8A5",
     defaultGroupToMenu: "语音朗读")]
 public sealed class SpeakTextAction(PickerHostService host) : ActionBase<PickerSpeechActionSettings>
 {
@@ -42,7 +42,7 @@ public sealed class SpeakTextAction(PickerHostService host) : ActionBase<PickerS
 }
 
 /// <summary>把最近一次抽中的名字再念一遍（拍照抽人没有名字，什么也不做）。</summary>
-[ActionInfo("gordon.randompicker.action.speakLast", "朗读最近抽中的名字", "\uE8A5",
+[ActionInfo("yty16.randompickerpro.action.speakLast", "朗读最近抽中的名字", "\uE8A5",
     defaultGroupToMenu: "语音朗读")]
 public sealed class SpeakLastPickAction(PickerEventService events, PickerHostService host) : ActionBase
 {
@@ -61,7 +61,7 @@ public sealed class SpeakLastPickAction(PickerEventService events, PickerHostSer
 }
 
 /// <summary>打开「名单抽中后朗读名字」，立即生效并写入设置。</summary>
-[ActionInfo("gordon.randompicker.action.speechOn", "开启抽中后朗读", "\uE8A5",
+[ActionInfo("yty16.randompickerpro.action.speechOn", "开启抽中后朗读", "\uE8A5",
     defaultGroupToMenu: "语音朗读")]
 public sealed class EnableSpeechAction(PickerHostService host) : ActionBase
 {
@@ -74,7 +74,7 @@ public sealed class EnableSpeechAction(PickerHostService host) : ActionBase
 }
 
 /// <summary>关闭「名单抽中后朗读名字」，同时打断正在念的内容。</summary>
-[ActionInfo("gordon.randompicker.action.speechOff", "关闭抽中后朗读", "\uE8A5",
+[ActionInfo("yty16.randompickerpro.action.speechOff", "关闭抽中后朗读", "\uE8A5",
     defaultGroupToMenu: "语音朗读")]
 public sealed class DisableSpeechAction(PickerHostService host) : ActionBase
 {
@@ -88,7 +88,7 @@ public sealed class DisableSpeechAction(PickerHostService host) : ActionBase
 }
 
 /// <summary>只打断当前朗读，不改变朗读开关。</summary>
-[ActionInfo("gordon.randompicker.action.speechStop", "打断朗读", "\uE8A5",
+[ActionInfo("yty16.randompickerpro.action.speechStop", "打断朗读", "\uE8A5",
     defaultGroupToMenu: "语音朗读")]
 public sealed class StopSpeechAction(PickerHostService host) : ActionBase
 {

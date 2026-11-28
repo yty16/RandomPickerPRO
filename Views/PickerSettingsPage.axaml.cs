@@ -149,7 +149,7 @@ public sealed class ContextMenuRow : INotifyPropertyChanged
 }
 
 /// <summary>
-/// 随机抽选的设置页。
+/// RandomPickerPRO的设置页。
 /// </summary>
 /// <remarks>
 /// 日常那些开关都在悬浮窗的右键菜单里，这一页承载：名单权重、悬浮窗显示、
@@ -158,10 +158,13 @@ public sealed class ContextMenuRow : INotifyPropertyChanged
 /// <b>数值类设置一律走本页的包装属性，不直接绑到 <see cref="PickerSettings"/> 上。</b>
 /// 那个类是普通 POCO，不发变更通知；直接绑的话拖完滑块旁边的数字不会跟着变。
 /// </remarks>
-[SettingsPageInfo("gordon.randompicker", "随机抽选", "\uD83C\uDFB2", "\uD83C\uDFB2")]
+[SettingsPageInfo("yty16.randompickerpro", "RandomPickerPRO", "\uD83C\uDFB2", "\uD83C\uDFB2")]
 public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChanged
 {
     private readonly PickerHostService? _service;
+    private readonly LegacyDataMigrationService? _migration;
+    private string _migrationSummary = "检查是否能从旧版插件目录导入名单和设置。";
+    private string _migrationDetail = string.Empty;
 
     private List<CameraDevice> _cameras = [];
     private ShotResult? _lastShot;
@@ -176,6 +179,8 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
             .GetServices<IHostedService>()
             .OfType<PickerHostService>()
             .FirstOrDefault();
+        _migration = IAppHost.Host?.Services
+            .GetService<LegacyDataMigrationService>();
 
         DataContext = this;
         InitializeComponent();
@@ -1262,7 +1267,7 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
         "触发器：抽中人选时、名单抽人时、拍照抽人时、一次抽多人时、当抽中指定名字时、\n" +
         "        当悬浮窗隐藏时、当悬浮窗显示时、当悬浮窗位置还原时。\n" +
         "行动：抽选一次、名单抽人、拍照抽人、拍照抽多人、一次抽多人、混合抽人、抽一个小组、\n" +
-        "      隐藏悬浮窗、显示悬浮窗、还原悬浮窗位置（在「添加行动 → 随机抽选」）。\n" +
+        "      隐藏悬浮窗、显示悬浮窗、还原悬浮窗位置（在「添加行动 → RandomPickerPRO」）。\n" +
         "      「拍照抽多人」「混合抽人」不填人数时按本页设置，填了以填的为准。\n" +
         "规则：最近抽中的人是、最近一次抽选方式是、本轮剩余人数不超过、悬浮窗偏离默认位置。\n" +
         "例：当悬浮窗位置还原时 → 行动「隐藏悬浮窗」（位置归位后自动收起）。";
@@ -1293,7 +1298,7 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
             return;
         }
 
-        const string workflowName = "随机抽选 · 示例规则集";
+        const string workflowName = "RandomPickerPRO · 示例规则集";
         if (automation.Workflows.Any(x => x.ActionSet.Name == workflowName))
         {
             SampleSummary = "示例规则集已经在自动化里了，去「应用设置 → 自动化」查看。";
@@ -1311,7 +1316,7 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
                 [
                     new ActionItem
                     {
-                        Id = "gordon.randompicker.action.roster",
+                        Id = "yty16.randompickerpro.action.roster",
                         Settings = new PickerActionSettings { Count = 1 }
                     }
                 ]
@@ -1337,12 +1342,12 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
 
         workflow.Triggers.Add(new TriggerSettings
         {
-            Id = "gordon.randompicker.trigger.pickedName",
+            Id = "yty16.randompickerpro.trigger.pickedName",
             Settings = new PickerNameMatchSettings { Name = "张三" }
         });
 
         automation.Workflows.Add(workflow);
-        automation.SaveConfig("添加随机抽选示例规则集");
+        automation.SaveConfig("添加RandomPickerPRO示例规则集");
         SampleSummary = "已添加。到「应用设置 → 自动化」里把行动组启用即可生效（已改成你想要的规则）。";
     }
 
@@ -1664,6 +1669,65 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
                 nameof(PreviewDisplayWidth), nameof(PreviewDisplayHeight));
         }
     }
+
+    #region 旧版数据迁移
+
+    public string MigrationSummary => _migrationSummary;
+
+    public string MigrationDetail => _migrationDetail;
+
+    public bool HasMigrationDetail => !string.IsNullOrWhiteSpace(_migrationDetail);
+
+    private void OnPreviewMigration(object? sender, RoutedEventArgs e)
+    {
+        if (_migration is null)
+        {
+            _migrationSummary = "迁移服务不可用。";
+            _migrationDetail = string.Empty;
+            Raise(nameof(MigrationSummary), nameof(MigrationDetail), nameof(HasMigrationDetail));
+            return;
+        }
+
+        if (!_migration.LegacyFolderExists)
+        {
+            _migrationSummary = "没有检测到旧版数据，无需迁移。";
+            _migrationDetail = $"查找位置：{_migration.LegacyConfigFolder}";
+        }
+        else
+        {
+            var items = _migration.Preview();
+            var pending = items.Count(x => !x.WillSkip);
+            var skipped = items.Count - pending;
+            _migrationSummary = pending > 0
+                ? $"检测到 {pending} 项可迁移数据（{skipped} 项已存在将跳过）。"
+                : "旧版数据都已存在，无需重复迁移。";
+            _migrationDetail = items.Count == 0
+                ? $"旧目录：{_migration.LegacyConfigFolder}"
+                : string.Join("\n", items.Select(x => "　" + x.DisplayName)) +
+                  $"\n\n旧目录：{_migration.LegacyConfigFolder}\n新目录：{_migration.NewConfigFolder}";
+        }
+
+        Raise(nameof(MigrationSummary), nameof(MigrationDetail), nameof(HasMigrationDetail));
+    }
+
+    private void OnRunMigration(object? sender, RoutedEventArgs e)
+    {
+        if (_migration is null)
+        {
+            _migrationSummary = "迁移服务不可用。";
+            Raise(nameof(MigrationSummary));
+            return;
+        }
+
+        var result = _migration.Migrate(out var copied);
+        _migrationSummary = copied > 0 ? $"已迁移 {copied} 项。" : "本次没有复制新文件。";
+        _migrationDetail = result;
+        RefreshHistory();
+        SyncRosterName();
+        Raise(nameof(MigrationSummary), nameof(MigrationDetail), nameof(HasMigrationDetail));
+    }
+
+    #endregion
 
     /// <summary>写盘并通知界面。数值类设置改完都走这儿。</summary>
     private void Save(params string[] alsoChanged)

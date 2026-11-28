@@ -490,4 +490,25 @@ classisland://plugins/randompicker/pick?mode=mixed     同上
 
 
 
+# （4.0.1.7 · RandomPickerPRO · yty16）
+
+## 独立身份：可与原版同时安装
+
+本 fork 的插件 id 从 `gordon.randompicker` 改为 `yty16.randompickerpro`，因此可以和原版插件**同时安装、互不覆盖**。两者的设置、名单、抽选记录分别放在各自的插件目录里。
+
+随 id 一起改动的还有全部自动化条目的标识（行动的 `yty16.randompicker.action.*`、触发器的 `yty16.randompicker.trigger.*`、规则的 `yty16.randompicker.rule.*`），以及设置页 id。原版已配置好的自动化不会受影响。
+
+外部控制入口保持不变：URL 仍是 `classisland://plugins/randompicker/...`，本地 HTTP 仍是 `/randompicker/...`、默认端口 17890。两个插件同时启用 HTTP 时会争用同一端口，后启动的那个会在设置页提示端口占用；把其中一个的端口改掉即可，HTTP 默认关闭，一般不影响使用。
+
+## 从旧版迁移数据
+
+首次启动新版时，如果检测到旧 id（`gordon.randompicker`）目录里有数据、而新目录还没有任何设置或名单，会自动把名单、设置、抽选记录和照片复制过来，避免升级后名单消失。
+
+也可以随时到「应用设置 → 随机抽选 → 从旧版迁移数据」手动操作：
+
+- **检查**：列出旧目录里可迁移的项。
+- **开始迁移**：只复制新目录里缺失的文件，**不覆盖**现有数据，也**不改动**旧插件目录（原版仍可正常使用）。
+
+迁移完成后重启 ClassIsland，让设置完全生效。名单和抽选记录复制后立即可用。
+
 由hy4辅助生成
