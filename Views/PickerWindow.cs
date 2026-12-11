@@ -180,6 +180,15 @@ public class PickerWindow : Window
     /// <summary>当前是不是被藏起来了。</summary>
     public bool IsHidden => _hidden;
 
+    /// <summary>设置页改了「全屏时保持可见」后热更新，不用重建窗口。</summary>
+    public void SetFullscreenKeepVisible(bool enabled)
+    {
+        if (_topmost is not null)
+        {
+            _topmost.FullscreenKeepVisible = enabled;
+        }
+    }
+
     #region 显示 / 隐藏
 
     /// <summary>
@@ -453,7 +462,10 @@ public class PickerWindow : Window
         ClampToScreen();
         ApplyAccent();
 
-        _topmost = new TopmostEnforcer(this);
+        _topmost = new TopmostEnforcer(this)
+        {
+            FullscreenKeepVisible = _settings.FullscreenKeepVisible
+        };
         _topmost.Attach();
 
         NoteActivity();

@@ -725,6 +725,101 @@
             </controls:SettingsExpander>
 
             <Separator Margin="0 16 0 4"/>
+            <ci:IconText Glyph="&#xE7C4;" Text="全屏可见 / 姿态优先 / 手势恢复" Margin="0 0 0 4"/>
+
+            <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xE7C4;}"
+                                       Header="全屏视频时保持悬浮窗可见"
+                                       Description="{Binding FullscreenSummary}">
+                <controls:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding FullscreenKeepVisible, Mode=TwoWay}"/>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+
+            <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xE8B4;}"
+                                       Header="拍照抽人：姿态优先"
+                                       Description="{Binding PoseSummary}">
+                <StackPanel Margin="0 8 0 4" Spacing="8">
+                    <TextBlock Text="姿态模型按需下载，不开这个功能就不下载、不占空间。下载后保存在插件目录，之后离线可用。"
+                               TextWrapping="Wrap" FontSize="12" Opacity="0.75"/>
+                    <TextBlock Text="{Binding PoseModelStatus}" TextWrapping="Wrap"
+                               FontSize="12" Opacity="0.85"/>
+                    <ProgressBar Height="6" Minimum="0" Maximum="1"
+                                 Value="{Binding PoseDownloadProgress}"
+                                 IsVisible="{Binding PoseDownloading}"/>
+                    <CheckBox Content="优先抽趴桌 / 睡觉的人" IsChecked="{Binding PosePreferSleeping, Mode=TwoWay}"/>
+                    <CheckBox Content="优先抽低头的人" IsChecked="{Binding PosePreferHeadDown, Mode=TwoWay}"/>
+                    <CheckBox Content="优先抽躲藏 / 被遮挡的人" IsChecked="{Binding PosePreferHiding, Mode=TwoWay}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="检测置信度：" VerticalAlignment="Center"/>
+                        <Slider Width="160" Minimum="0.1" Maximum="0.95" TickFrequency="0.05"
+                                IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                Value="{Binding PoseConfidence, Mode=TwoWay}"/>
+                        <TextBlock Text="{Binding PoseConfidenceText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+                <controls:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <ToggleSwitch IsChecked="{Binding EnablePosePriority, Mode=TwoWay}"/>
+                        <Button Content="下载姿态模型" Click="OnDownloadPoseModel"
+                                IsEnabled="{Binding PoseDownloadButtonEnabled}" Padding="12 4"/>
+                    </StackPanel>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+
+            <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xE7A8;}"
+                                       Header="隐藏后用自定义手势叫回悬浮窗"
+                                       Description="{Binding GestureSummary}">
+                <StackPanel Margin="0 8 0 4" Spacing="8">
+                    <TextBlock Text="屏幕区域（物理像素坐标，左上角 → 右下角）：" TextWrapping="Wrap"
+                               FontSize="12" Opacity="0.8"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="左" VerticalAlignment="Center"/>
+                        <TextBox Width="80" Text="{Binding GestureLeftText, Mode=TwoWay}"/>
+                        <TextBlock Text="上" VerticalAlignment="Center"/>
+                        <TextBox Width="80" Text="{Binding GestureTopText, Mode=TwoWay}"/>
+                        <TextBlock Text="右" VerticalAlignment="Center"/>
+                        <TextBox Width="80" Text="{Binding GestureRightText, Mode=TwoWay}"/>
+                        <TextBlock Text="下" VerticalAlignment="Center"/>
+                        <TextBox Width="80" Text="{Binding GestureBottomText, Mode=TwoWay}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="用当前鼠标位置设为区域左上" Click="OnUseCursorAsRegion" Padding="12 4"/>
+                        <TextBlock Text="{Binding GestureRegionText}" VerticalAlignment="Center"
+                                   FontSize="12" Opacity="0.75"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="方式" VerticalAlignment="Center"/>
+                        <ComboBox SelectedIndex="{Binding GestureRestoreMode, Mode=TwoWay}" Width="150">
+                            <ComboBoxItem Content="连击 N 次"/>
+                            <ComboBoxItem Content="长按 N 秒"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding GestureClickVisible}">
+                        <TextBlock Text="连击次数" VerticalAlignment="Center"/>
+                        <Slider Width="140" Minimum="2" Maximum="10" TickFrequency="1"
+                                IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                Value="{Binding GestureClickCount, Mode=TwoWay}"/>
+                        <TextBlock Text="{Binding GestureClickCountText}" VerticalAlignment="Center"/>
+                        <TextBlock Text="窗口（秒）" VerticalAlignment="Center" Margin="12 0 0 0"/>
+                        <Slider Width="120" Minimum="0.5" Maximum="8" TickFrequency="0.5"
+                                IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                Value="{Binding GestureClickWindow, Mode=TwoWay}"/>
+                        <TextBlock Text="{Binding GestureClickWindowText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding GestureHoldVisible}">
+                        <TextBlock Text="长按时长（秒）" VerticalAlignment="Center"/>
+                        <Slider Width="160" Minimum="0.2" Maximum="5" TickFrequency="0.1"
+                                IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                Value="{Binding GestureHoldSeconds, Mode=TwoWay}"/>
+                        <TextBlock Text="{Binding GestureHoldSecondsText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+                <controls:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding EnableGestureRestore, Mode=TwoWay}"/>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+
+            <Separator Margin="0 16 0 4"/>
             <ci:IconText Glyph="&#xCC20;" Text="从旧版迁移数据" Margin="0 0 0 4"/>
 
             <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xECC5;}"

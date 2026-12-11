@@ -488,6 +488,72 @@ public class PickerSettings
 
     #endregion
 
+    #region 姿态优先抽取（拍照模式）
+
+    /// <summary>是否启用姿态识别。开启后第一次拍照会按需下载模型（约 3.7 MB）。</summary>
+    public bool EnablePosePriority { get; set; }
+
+    /// <summary>优先抽「趴桌/睡觉」的人。</summary>
+    public bool PosePreferSleeping { get; set; } = true;
+
+    /// <summary>优先抽「低头」的人。</summary>
+    public bool PosePreferHeadDown { get; set; } = true;
+
+    /// <summary>优先抽「躲藏/被遮挡」的人。</summary>
+    public bool PosePreferHiding { get; set; } = true;
+
+    /// <summary>姿态检测置信度阈值，低于此值的人不参与姿态判定。</summary>
+    public double PoseConfidence { get; set; } = 0.5;
+
+    /// <summary>关键点置信度阈值，低于此值的点视为不可见。</summary>
+    public double PoseKeyPointConfidence { get; set; } = 0.45;
+
+    /// <summary>姿态模型是否已下载（供设置页显示状态，不用它判断存在）。</summary>
+    public bool PoseModelDownloaded { get; set; }
+
+    #endregion
+
+    #region 全屏窗口置顶
+
+    /// <summary>
+    /// 全屏视频播放时保持悬浮窗可见。开启后前台出现全屏独占窗口时加快置顶重申。
+    /// 默认开——这是修复项，但留个开关给特殊场景回退。
+    /// </summary>
+    public bool FullscreenKeepVisible { get; set; } = true;
+
+    #endregion
+
+    #region 悬浮窗隐藏后自定义恢复
+
+    /// <summary>是否启用「自定义位置手势恢复悬浮窗」。</summary>
+    public bool EnableGestureRestore { get; set; }
+
+    /// <summary>恢复区域左边界，屏幕像素坐标（物理像素）。</summary>
+    public int GestureRegionLeft { get; set; }
+
+    /// <summary>恢复区域上边界。</summary>
+    public int GestureRegionTop { get; set; }
+
+    /// <summary>恢复区域右边界。</summary>
+    public int GestureRegionRight { get; set; } = 200;
+
+    /// <summary>恢复区域下边界。</summary>
+    public int GestureRegionBottom { get; set; } = 200;
+
+    /// <summary>恢复方式：0=连击 N 次，1=长按 N 秒。</summary>
+    public int GestureRestoreMode { get; set; }
+
+    /// <summary>连击次数（连击模式）。</summary>
+    public int GestureClickCount { get; set; } = 3;
+
+    /// <summary>连击判定窗口（秒）。</summary>
+    public double GestureClickWindow { get; set; } = 2.0;
+
+    /// <summary>长按时长（秒）。</summary>
+    public double GestureHoldSeconds { get; set; } = 1.0;
+
+    #endregion
+
     #region 读写
 
     private static readonly JsonSerializerOptions JsonOptions = new()

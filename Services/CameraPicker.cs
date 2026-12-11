@@ -121,6 +121,18 @@ internal static class CameraPicker
     private static FaceModel? _model;
     private static string? _modelError;
 
+    /// <summary>姿态识别模型（按需下载，只在启用姿态优先时加载）。</summary>
+    private static PoseModel? _poseModel;
+    private static string? _poseModelError;
+
+    /// <summary>设置页/宿主调用：释放姿态模型（关闭功能或重下模型时用）。</summary>
+    public static void ResetPoseModel()
+    {
+        _poseModel?.Dispose();
+        _poseModel = null;
+        _poseModelError = null;
+    }
+
     /// <summary>收到 Alesco 班级的信号后，多长时间内不再打开摄像头。</summary>
     public static readonly TimeSpan YieldDuration = TimeSpan.FromSeconds(60);
 
@@ -359,6 +371,11 @@ internal static class CameraPicker
         }
 
         var detectMs = clock.ElapsedMilliseconds;
+
+        // 姿态优先抽取：只对拍照人生效。检测画面里每人的姿态，把开启了优先的
+        // 那类人（睡觉/低头/躲藏）挑出来，只从他们里抽；没有命中就照常从全体抽。
+        // 用整帧坐标：此时 faces 已换算回整帧，姿态检测也必须在整帧上跑才能配对。
+        faces = ApplyPosePriority(faces, pixels, width, height, settings, configFolder);
 
         var annotated = annotate ? await RenderAnnotatedAsync(pixels, width, height, faces) : null;
 
@@ -782,6 +799,99 @@ internal static class CameraPicker
     #endregion
 
     #region 检测
+
+    /// <summary>
+    /// 姿态优先抽取：把命中「用户开启了优先」姿态的人脸排到候选池前面。
+    /// 只在设置里开了姿态优先且模型存在时生效；识别失败一律静默回落，不影响抽人。
+    /// </summary>
+    /// <remarks>
+    /// 配对用姿态框与人脸框的中心点最近原则。返回的列表把命中的人放前面，
+    /// ChooseMany 逐个取时就会先抽到他们；同组内仍保持原顺序，随机性不受影响。
+    /// </remarks>
+    private static List<FaceBox> ApplyPosePriority(List<FaceBox> faces, byte[] pixels,
+        int width, int height, PickerSettings settings, string configFolder)
+    {
+        if (!settings.EnablePosePriority || faces.Count == 0)
+        {
+            return faces;
+        }
+
+        var wanted = PoseKind.None;
+        if (settings.PosePreferSleeping) wanted |= PoseKind.Sleeping;
+        if (settings.PosePreferHeadDown) wanted |= PoseKind.HeadDown;
+        if (settings.PosePreferHiding) wanted |= PoseKind.Hiding;
+        if (wanted == PoseKind.None)
+        {
+            return faces;
+        }
+
+        if (_poseModelError is not null)
+        {
+            return faces;
+        }
+
+        try
+        {
+            if (_poseModel is null)
+            {
+                _poseModel = PoseModel.Load(configFolder);
+            }
+
+            var poses = _poseModel.Detect(pixels, width, height,
+                (float)Math.Clamp(settings.PoseConfidence, 0.1, 0.95),
+                (float)Math.Clamp(settings.PoseKeyPointConfidence, 0.1, 0.95));
+
+            var preferred = new List<FaceBox>();
+            var others = new List<FaceBox>();
+            foreach (var face in faces)
+            {
+                var (fcx, fcy) = Center(face, width, height);
+                // 找中心点落在姿态框内、或离姿态框中心最近的那个人。
+                PoseResult? match = null;
+                var best = double.MaxValue;
+                foreach (var pose in poses)
+                {
+                    // 姿态框是像素坐标，人脸中心是归一化坐标（Center() 除以了宽高）。
+                    // 统一成归一化再比较。
+                    var pcx = (pose.Box.X + pose.Box.W / 2) / Math.Max(1, width);
+                    var pcy = (pose.Box.Y + pose.Box.H / 2) / Math.Max(1, height);
+                    var left = pose.Box.X / Math.Max(1, width);
+                    var top = pose.Box.Y / Math.Max(1, height);
+                    var right = (pose.Box.X + pose.Box.W) / Math.Max(1, width);
+                    var bottom = (pose.Box.Y + pose.Box.H) / Math.Max(1, height);
+                    // 人脸中心在姿态框里就优先认这个；否则按距离。
+                    var inside = fcx >= left && fcx <= right && fcy >= top && fcy <= bottom;
+                    var dist = Math.Sqrt((fcx - pcx) * (fcx - pcx) + (fcy - pcy) * (fcy - pcy));
+                    var metric = inside ? dist * 0.01 : dist;
+                    if (metric < best)
+                    {
+                        best = metric;
+                        match = pose;
+                    }
+                }
+
+                if (match is not null && (match.Kinds & wanted) != 0)
+                {
+                    preferred.Add(face);
+                }
+                else
+                {
+                    others.Add(face);
+                }
+            }
+
+            // 有人命中就只从他们里抽（真正的「优先」）；一个人都没命中时回落全体。
+            // others 只是为了可读性保留分组，不并回候选池。
+            _ = others;
+            return preferred.Count > 0 ? preferred : faces;
+        }
+        catch (Exception ex)
+        {
+            // 模型加载/推理失败：记下原因，后续这次会话不再重试，照常抽人。
+            _poseModelError = ex.Message;
+            return faces;
+        }
+    }
 
     private static List<FaceBox> Detect(byte[] pixels, int width, int height,
         PickerSettings settings, string pluginDirectory)

@@ -1729,6 +1729,292 @@ public partial class PickerSettingsPage : SettingsPageBase, INotifyPropertyChang
 
     #endregion
 
+    #region 全屏可见 / 姿态优先 / 手势恢复
+
+    private string _poseDownloadStatus = string.Empty;
+    private double _poseDownloadProgress;
+    private bool _poseDownloading;
+
+    /// <summary>全屏视频播放时保持悬浮窗可见。</summary>
+    public bool FullscreenKeepVisible
+    {
+        get => Settings.FullscreenKeepVisible;
+        set
+        {
+            Settings.FullscreenKeepVisible = value;
+            _service?.ApplyNewFeatureSettings();
+            Save();
+        }
+    }
+
+    public string FullscreenSummary => Settings.FullscreenKeepVisible
+        ? "已开启：检测到全屏独占窗口（视频/网课全屏）时，悬浮窗会加快置顶重申，保持可见。"
+        : "已关闭：全屏窗口可能盖住悬浮窗。";
+
+    // ---- 姿态优先抽取 ----
+
+    public bool EnablePosePriority
+    {
+        get => Settings.EnablePosePriority;
+        set
+        {
+            Settings.EnablePosePriority = value;
+            _service?.ApplyNewFeatureSettings();
+            Save(nameof(PoseSummary), nameof(PoseModelStatus));
+        }
+    }
+
+    public bool PosePreferSleeping
+    {
+        get => Settings.PosePreferSleeping;
+        set { Settings.PosePreferSleeping = value; Save(nameof(PoseSummary)); }
+    }
+
+    public bool PosePreferHeadDown
+    {
+        get => Settings.PosePreferHeadDown;
+        set { Settings.PosePreferHeadDown = value; Save(nameof(PoseSummary)); }
+    }
+
+    public bool PosePreferHiding
+    {
+        get => Settings.PosePreferHiding;
+        set { Settings.PosePreferHiding = value; Save(nameof(PoseSummary)); }
+    }
+
+    public double PoseConfidence
+    {
+        get => Settings.PoseConfidence;
+        set { Settings.PoseConfidence = Math.Clamp(value, 0.1, 0.95); Save(nameof(PoseConfidenceText)); }
+    }
+
+    public string PoseConfidenceText => $"{Settings.PoseConfidence:F2}";
+
+    public string PoseSummary
+    {
+        get
+        {
+            if (!Settings.EnablePosePriority)
+            {
+                return "关闭：拍照抽人按原逻辑从所有人里随机抽。";
+            }
+
+            var list = new List<string>();
+            if (Settings.PosePreferSleeping) list.Add("趴桌/睡觉");
+            if (Settings.PosePreferHeadDown) list.Add("低头");
+            if (Settings.PosePreferHiding) list.Add("躲藏/被遮挡");
+            var which = list.Count > 0 ? string.Join("、", list) : "（未选任何姿态）";
+            return $"拍照抽人时，检测到 {which} 的人会优先被抽中；画面里没有命中这些姿态时照常从全体抽。" +
+                   "只识别画面里看得到的人，闭眼、完全躲到桌下等识别不到。";
+        }
+    }
+
+    /// <summary>姿态模型下载状态文案。</summary>
+    public string PoseModelStatus =>
+        _poseDownloadStatus.Length > 0
+            ? _poseDownloadStatus
+            : (_service?.IsPoseModelPresent == true ? "姿态模型已下载，可离线使用。" : "姿态模型未下载（约 3.7 MB，仅开启本功能时需要）。");
+
+    public bool PoseDownloading
+    {
+        get => _poseDownloading;
+        set { _poseDownloading = value; Raise(nameof(PoseDownloading), nameof(PoseDownloadButtonEnabled)); }
+    }
+
+    public bool PoseDownloadButtonEnabled => !_poseDownloading;
+
+    public double PoseDownloadProgress => _poseDownloadProgress;
+
+    /// <summary>设置页「下载姿态模型」按钮。</summary>
+    public async void OnDownloadPoseModel(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (_service is null || PoseDownloading)
+        {
+            return;
+        }
+
+        PoseDownloading = true;
+        var progress = new Progress<double>(p =>
+        {
+            _poseDownloadProgress = p;
+            _poseDownloadStatus = $"正在下载姿态模型：{p:P0}";
+            Raise(nameof(PoseDownloadProgress), nameof(PoseModelStatus));
+        });
+        var ok = await _service.DownloadPoseModelAsync(progress);
+        PoseDownloading = false;
+        _poseDownloadStatus = ok
+            ? "姿态模型已下载，可离线使用。"
+            : "下载失败，请检查网络后重试（不影响其它功能）。";
+        Raise(nameof(PoseModelStatus), nameof(PoseSummary));
+    }
+
+    // ---- 自定义位置手势恢复 ----
+
+    public bool EnableGestureRestore
+    {
+        get => Settings.EnableGestureRestore;
+        set
+        {
+            Settings.EnableGestureRestore = value;
+            _service?.ApplyGestureRestore();
+            Save(nameof(GestureSummary));
+        }
+    }
+
+    public int GestureRestoreMode
+    {
+        get => Settings.GestureRestoreMode;
+        set
+        {
+            Settings.GestureRestoreMode = Math.Clamp(value, 0, 1);
+            _service?.ApplyGestureRestore();
+            Save(nameof(GestureSummary), nameof(GestureHoldVisible), nameof(GestureClickVisible));
+        }
+    }
+
+    public bool GestureHoldVisible => Settings.GestureRestoreMode == 1;
+    public bool GestureClickVisible => Settings.GestureRestoreMode == 0;
+
+    public double GestureClickCount
+    {
+        get => Settings.GestureClickCount;
+        set
+        {
+            Settings.GestureClickCount = (int)Math.Round(Math.Clamp(value, 2, 20));
+            _service?.ApplyGestureRestore();
+            Save(nameof(GestureClickCountText), nameof(GestureSummary));
+        }
+    }
+
+    public string GestureClickCountText => $"{Settings.GestureClickCount} 次";
+
+    public double GestureClickWindow
+    {
+        get => Settings.GestureClickWindow;
+        set
+        {
+            Settings.GestureClickWindow = Math.Clamp(value, 0.2, 30);
+            _service?.ApplyGestureRestore();
+            Save(nameof(GestureClickWindowText), nameof(GestureSummary));
+        }
+    }
+
+    public string GestureClickWindowText => $"{Settings.GestureClickWindow:F1} 秒";
+
+    public double GestureHoldSeconds
+    {
+        get => Settings.GestureHoldSeconds;
+        set
+        {
+            Settings.GestureHoldSeconds = Math.Clamp(value, 0.1, 30);
+            _service?.ApplyGestureRestore();
+            Save(nameof(GestureHoldSecondsText), nameof(GestureSummary));
+        }
+    }
+
+    public string GestureHoldSecondsText => $"{Settings.GestureHoldSeconds:F1} 秒";
+
+    public string GestureSummary
+    {
+        get
+        {
+            if (!Settings.EnableGestureRestore)
+            {
+                return "关闭：悬浮窗隐藏后只能用快捷键、设置页或 URL / 自动化叫回。";
+            }
+
+            var action = Settings.GestureRestoreMode == 1
+                ? $"长按 {Settings.GestureHoldSeconds:F1} 秒"
+                : $"{Settings.GestureClickWindow:F1} 秒内连击 {Settings.GestureClickCount} 次";
+            return $"已开启：悬浮窗隐藏后，在屏幕坐标 ({Settings.GestureRegionLeft},{Settings.GestureRegionTop})" +
+                   $" 到 ({Settings.GestureRegionRight},{Settings.GestureRegionBottom}) 的区域里{action}，即可叫回悬浮窗。" +
+                   "仅在悬浮窗隐藏时生效，平时点击不影响正常操作。";
+        }
+    }
+
+    public double GestureRegionLeft
+    {
+        get => Settings.GestureRegionLeft;
+        set { Settings.GestureRegionLeft = (int)Math.Round(value); _service?.ApplyGestureRestore(); Save(nameof(GestureSummary), nameof(GestureRegionText)); }
+    }
+
+    public double GestureRegionTop
+    {
+        get => Settings.GestureRegionTop;
+        set { Settings.GestureRegionTop = (int)Math.Round(value); _service?.ApplyGestureRestore(); Save(nameof(GestureSummary), nameof(GestureRegionText)); }
+    }
+
+    public double GestureRegionRight
+    {
+        get => Settings.GestureRegionRight;
+        set { Settings.GestureRegionRight = (int)Math.Round(value); _service?.ApplyGestureRestore(); Save(nameof(GestureSummary), nameof(GestureRegionText)); }
+    }
+
+    public double GestureRegionBottom
+    {
+        get => Settings.GestureRegionBottom;
+        set { Settings.GestureRegionBottom = (int)Math.Round(value); _service?.ApplyGestureRestore(); Save(nameof(GestureSummary), nameof(GestureRegionText)); }
+    }
+
+    public string GestureRegionText =>
+        $"({Settings.GestureRegionLeft}, {Settings.GestureRegionTop}) → ({Settings.GestureRegionRight}, {Settings.GestureRegionBottom})";
+
+    // TextBox 绑定用的字符串桥接，解析失败时保留原值，不打断输入。
+    public string GestureLeftText
+    {
+        get => Settings.GestureRegionLeft.ToString();
+        set { if (int.TryParse(value, out var v)) GestureRegionLeft = v; else Raise(nameof(GestureLeftText)); }
+    }
+
+    public string GestureTopText
+    {
+        get => Settings.GestureRegionTop.ToString();
+        set { if (int.TryParse(value, out var v)) GestureRegionTop = v; else Raise(nameof(GestureTopText)); }
+    }
+
+    public string GestureRightText
+    {
+        get => Settings.GestureRegionRight.ToString();
+        set { if (int.TryParse(value, out var v)) GestureRegionRight = v; else Raise(nameof(GestureRightText)); }
+    }
+
+    public string GestureBottomText
+    {
+        get => Settings.GestureRegionBottom.ToString();
+        set { if (int.TryParse(value, out var v)) GestureRegionBottom = v; else Raise(nameof(GestureBottomText)); }
+    }
+
+    /// <summary>用当前鼠标位置作为区域左上角（辅助定位，省得用户手输坐标）。</summary>
+    public void OnUseCursorAsRegion(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        if (GetCursorPos(out var pt))
+        {
+            Settings.GestureRegionLeft = pt.X;
+            Settings.GestureRegionTop = pt.Y;
+            Settings.GestureRegionRight = pt.X + 200;
+            Settings.GestureRegionBottom = pt.Y + 200;
+            _service?.ApplyGestureRestore();
+            Save(nameof(GestureSummary), nameof(GestureRegionText));
+        }
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct WinPoint
+    {
+        public int X;
+        public int Y;
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out WinPoint lpPoint);
+
+    #endregion
+
     /// <summary>写盘并通知界面。数值类设置改完都走这儿。</summary>
     private void Save(params string[] alsoChanged)
     {
